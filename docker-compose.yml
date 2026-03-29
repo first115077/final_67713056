@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: final_web_67713056
+    ports:
+      - "8092:80"                      # 🌐 หน้าเว็บเข้าที่ localhost:8092
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: final_db_server_67713056
+    ports:
+      - "8093:3306"                    # 🗄️ MySQL พอร์ต 8093 ตามที่คุณต้องการ
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: final_db_67713056 # ⚠️ ชื่อ DB สำหรับงาน Final
+    volumes:
+      - db_data_final:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: final_pma_67713056
+    ports:
+      - "8094:80"                      # 🛠️ phpMyAdmin เข้าที่ localhost:8094
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
+
+volumes:
+  db_data_final:
